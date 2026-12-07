@@ -19,6 +19,51 @@ section { padding: 96px 0; position: relative; }
 .text-center { text-align: center; }
 .w-100 { width: 100%; }
 
+.videos { padding: 5rem 0; }
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+.video-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: .75rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    text-align: center;
+}
+.video-frame {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+.video-frame iframe,
+.video-frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+}
+.video-card h3 { font-size: 1.05rem; margin: .8rem 0 .4rem; }
+.video-more { text-align: center; margin-top: 2rem; }
+
+@media (max-width: 900px) {
+    .video-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+}
+
+.video-link { display: block; }
+.video-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.play-badge {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 3.5rem; color: #ff0000; background: rgba(0,0,0,.2);
+    transition: background .2s;
+}
+.video-link:hover .play-badge { background: rgba(0,0,0,.35); }
+
 /* NABH */
 .nabh { padding: 2rem 0 0; }
 .nabh + .about { padding-top: 56px; }   /* overrides the big navbar offset on the home page */
